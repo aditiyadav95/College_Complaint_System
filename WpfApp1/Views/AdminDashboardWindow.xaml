@@ -64,7 +64,7 @@
                     <TextBlock x:Name="SelectedIdText" Text="None selected" Foreground="#2563EB" FontWeight="Bold" Margin="0,2,0,10"/>
 
                     <TextBlock Text="Description:" FontWeight="SemiBold"/>
-                    <TextBox x:Name="DetailDescBox" IsReadOnly="True" Height="90" TextWrapping="Wrap" Background="#F8FAFC" Margin="0,4,0,12"/>
+                    <TextBox x:Name="DetailDescBox" VerticalScrollBarVisibility="Auto" IsReadOnly="True" Height="90" TextWrapping="Wrap" Background="#F8FAFC" Margin="0,4,0,12"/>
 
                     <TextBlock Text="Update Status:" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <ComboBox x:Name="StatusCombo" Padding="8,6" Margin="0,0,0,12">
