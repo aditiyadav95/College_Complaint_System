@@ -30,7 +30,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Button Content="Login" IsDefault="True"  Grid.Column="0" Click="Login_Click"/>
-                <Button Content="Reset" Grid.Column="2" Background="#64748B" Click="Reset_Click"/>
+                <Button Content="Reset" IsCancel="True" Grid.Column="2" Background="#64748B" Click="Reset_Click"/>
             </Grid>
 
             <TextBlock x:Name="ErrorText" Foreground="#DC2626" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap" HorizontalAlignment="Center"/>
