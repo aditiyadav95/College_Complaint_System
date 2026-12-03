@@ -74,7 +74,7 @@
                     </ComboBox>
 
                     <TextBlock Text="Admin Remarks:" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBox x:Name="RemarksTextBox" Height="90" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,16"/>
+                    <TextBox x:Name="RemarksTextBox" VerticalScrollBarVisibility="Auto" Height="90" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,16"/>
 
                     <Button Content="Update Complaint" Click="UpdateComplaint_Click"/>
                     <TextBlock Text="Note: Final 'Closed' status requires Student confirmation." FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,10,0,0"/>
