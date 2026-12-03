@@ -34,7 +34,7 @@
                     </ComboBox>
 
                     <TextBlock Text="Complaint Title" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TitleTextBox" Margin="0,0,0,12"/>
+                    <TextBox x:Name="TitleTextBox" MaxLength="100" Margin="0,0,0,12"/>
 
                     <TextBlock Text="Detailed Description" FontWeight="SemiBold" Margin="0,0,0,4"/>
                     <TextBox x:Name="DescTextBox" Height="110" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16"/>
