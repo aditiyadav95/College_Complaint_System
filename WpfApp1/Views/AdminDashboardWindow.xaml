@@ -1,0 +1,85 @@
+﻿<Window x:Class="CollegeComplaintSystem.Views.AdminDashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Dashboard - College Complaint System" Height="640" Width="1020"
+        WindowStartupLocation="CenterScreen" Background="#F1F5F9">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#0F172A" Padding="20,0">
+            <Grid>
+                <TextBlock x:Name="AdminHeaderText" Foreground="White" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Logout" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#DC2626" Click="Logout_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="1.1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Complaint List & Search (SRS 4.5) -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="SearchTextBox" ToolTip="Search by ID, Student ID, Title, or Status"/>
+                        <Button Content="Search" Grid.Column="2" Click="Search_Click"/>
+                    </Grid>
+
+                    <DataGrid x:Name="ComplaintsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" CanUserAddRows="False" SelectionChanged="ComplaintsGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ComplaintID}" Width="130"/>
+                            <DataGridTextColumn Header="Student ID" Binding="{Binding StudentID}" Width="100"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding ComplaintCategory}" Width="110"/>
+                            <DataGridTextColumn Header="Title" Binding="{Binding ComplaintTitle}" Width="*"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding ComplaintStatus}" Width="95"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Right: Complaint Management Panel (SRS 4.6) -->
+            <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="18">
+                <StackPanel>
+                    <TextBlock Text="Complaint Management" FontSize="17" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Selected Complaint ID:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SelectedIdText" Text="None selected" Foreground="#2563EB" FontWeight="Bold" Margin="0,2,0,10"/>
+
+                    <TextBlock Text="Description:" FontWeight="SemiBold"/>
+                    <TextBox x:Name="DetailDescBox" IsReadOnly="True" Height="90" TextWrapping="Wrap" Background="#F8FAFC" Margin="0,4,0,12"/>
+
+                    <TextBlock Text="Update Status:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="StatusCombo" Padding="8,6" Margin="0,0,0,12">
+                        <ComboBoxItem Content="Pending"/>
+                        <ComboBoxItem Content="In Progress"/>
+                        <ComboBoxItem Content="Resolved"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Admin Remarks:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox x:Name="RemarksTextBox" Height="90" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,16"/>
+
+                    <Button Content="Update Complaint" Click="UpdateComplaint_Click"/>
+                    <TextBlock Text="Note: Final 'Closed' status requires Student confirmation." FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
