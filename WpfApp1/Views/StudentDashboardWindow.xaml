@@ -56,7 +56,7 @@
                             <ColumnDefinition Width="10"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TrackIdTextBox" ToolTip="Enter Complaint ID (e.g. CMP-20261203-1234)"/>
+                        <TextBox x:Name="TrackIdTextBox" MaxLength="25" ToolTip="Enter Complaint ID (e.g. CMP-20261203-1234)"/>
                         <Button Content="Search" Grid.Column="2" Click="TrackSearch_Click"/>
                     </Grid>
 
